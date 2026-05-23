@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulkMart - Wholesale & Bulk Buying Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>BulkMart</h1>
+                <p>Wholesale Trade Platform</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-register">Register</button>
+                <button class="btn-login">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#electronics">Electronics</a></li>
+                <li><a href="#suppliers">Find Suppliers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" placeholder="Search for products, suppliers...">
+                <button class="btn-search">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immersive Intro Overlay (added) -->
+    <!-- The intro markup provided by the user; it will show a portal animation before entering main site -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <canvas id="starfield"></canvas>
+
+    <div id="intro">
+        <div class="bar-top"></div>
+        <div class="bar-bottom"></div>
+        <div class="scanline"></div>
+        <div class="vignette"></div>
+
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="side-line side-left"></div>
+        <div class="side-line side-right"></div>
+
+        <div class="portal-wrap">
+            <div class="rings">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+                <div class="ring ring-3"></div>
+                <div class="ring ring-4 ring-tick"></div>
+                <div class="portal-core">
+                    <div class="portal-core-inner"></div>
+                    <div class="portal-core-shimmer"></div>
+                    <div class="portal-core-stars"></div>
+                    <div class="portal-lightning"></div>
+                </div>
+                <div class="portal-glow"></div>
+                <div class="energy-burst" id="energyBurst"></div>
+                <div class="particle-container" id="particles"></div>
+            </div>
+
+            <div class="content">
+                <div class="pre-title">BulkBazaar Presents</div>
+                <h1 class="main-title" data-text="BulkBazaar">BulkBazaar</h1>
+                <div class="title-line2">Universe</div>
+                <div class="divider"></div>
+                <p class="tagline">A World Where Every Business<br>Finds Its Power</p>
+                <button class="enter-btn" id="enterBtn" onclick="enterWorld()">
+                    Enter the Universe
+                </button>
+            </div>
+        </div>
+
+        <div class="status-line" id="statusText">Initializing Portal…</div>
+    </div>
+
+    <div class="exit-flash" id="exitFlash"></div>
+
+    <div id="main-world">
+        <canvas id="mainCanvas" style="position:fixed;inset:0;z-index:0;"></canvas>
+        <div class="world-content" style="position:relative;z-index:1;">
+            <h1>Welcome to the Universe</h1>
+            <p>You have entered the world of BulkBazaar</p>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Buy in Bulk, Save More</h2>
+            <p>Connect with thousands of suppliers and get the best wholesale prices</p>
+            <button class="btn-hero">Start Trading</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category-target="electronics">
+                    <div class="category-icon">📱</div>
+                    <h3>Electronics</h3>
+                    <p>Mobile phones, laptops, accessories</p>
+                </div>
+                <div class="category-card" data-category-target="apparel">
+                    <div class="category-icon">👗</div>
+                    <h3>Apparel</h3>
+                    <p>Clothing, textiles, fabrics</p>
+                </div>
+                <div class="category-card" data-category-target="home-kitchen">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home & Kitchen</h3>
+                    <p>Furniture, kitchenware, decor</p>
+                </div>
+                <div class="category-card" data-category-target="food-beverages">
+                    <div class="category-icon">🍕</div>
+                    <h3>Food & Beverages</h3>
+                    <p>Packaged food, drinks, spices</p>
+                </div>
+                <div class="category-card" data-category-target="beauty-personal-care">
+                    <div class="category-icon">💄</div>
+                    <h3>Beauty & Personal Care</h3>
+                    <p>Cosmetics, skincare, hygiene</p>
+                </div>
+                <div class="category-card" data-category-target="industrial-supplies">
+                    <div class="category-icon">🛠️</div>
+                    <h3>Industrial Supplies</h3>
+                    <p>Tools, safety equipment, machinery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale Product Directory Section -->
+    <section class="marketplace-section" id="marketplace">
+        <div class="container">
+            <h2>B2B Wholesale Directory</h2>
+
+            <!-- Primary Category Tabs -->
+            <div class="directory-tabs">
+                <button class="tab-btn tab-btn-active" data-category="all">
+                    🌐 All Categories <span class="tab-count" id="count-all">0</span>
+                </button>
+                <button class="tab-btn" data-category="electronics">
+                    📱 Electronics <span class="tab-count" id="count-electronics">0</span>
+                </button>
+                <button class="tab-btn" data-category="apparel">
+                    👗 Apparel <span class="tab-count" id="count-apparel">0</span>
+                </button>
+                <button class="tab-btn" data-category="home-kitchen">
+                    🏠 Home & Kitchen <span class="tab-count" id="count-home-kitchen">0</span>
+                </button>
+                <button class="tab-btn" data-category="food-beverages">
+                    🍕 Food & Beverages <span class="tab-count" id="count-food-beverages">0</span>
+                </button>
+                <button class="tab-btn" data-category="beauty-personal-care">
+                    💄 Beauty & Care <span class="tab-count" id="count-beauty-personal-care">0</span>
+                </button>
+                <button class="tab-btn" data-category="industrial-supplies">
+                    🛠️ Industrial <span class="tab-count" id="count-industrial-supplies">0</span>
+                </button>
+            </div>
+
+            <!-- Toolbar (Count & Sorting) -->
+            <div class="directory-toolbar">
+                <div class="toolbar-left">
+                    <span class="results-count" id="resultsCount">Showing 42 products</span>
+                </div>
+                <div class="toolbar-right">
+                    <div class="sort-wrapper">
+                        <label for="sortSelect">Sort By: </label>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="default">Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="moq-low">MOQ: Low to High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Subcategory Filters (Populated Dynamically) -->
+            <div class="subcategory-filters" id="subcategoryFilters">
+                <!-- Subcategory buttons dynamically loaded by Javascript -->
+            </div>
+
+            <!-- Products Grid Container -->
+            <div class="electronics-grid" id="productsContainer">
+                <!-- ELECTRONICS (20 products) -->
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smartphones"
+                    data-price="8.50" data-moq="100">
+                    <div class="product-badge">📱 Smartphone</div>
+                    <h3>Wireless Earbuds TWS</h3>
+                    <p class="brand">Brand: SoundWave</p>
+                    <div class="price-section">
+                        <span class="price">$8.50</span>
+                        <span class="original-price">$12.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>⏱️ Battery: 5-8 hours</p>
+                        <p>🔊 Noise Cancellation: Yes</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smartphones"
+                    data-price="3.20" data-moq="500">
+                    <div class="product-badge">📱 Smartphone</div>
+                    <h3>USB-C Fast Charger</h3>
+                    <p class="brand">Brand: VoltMax</p>
+                    <div class="price-section">
+                        <span class="price">$3.20</span>
+                        <span class="original-price">$5.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>⚡ Output: 20W / 30W / 65W</p>
+                        <p>🔌 Port: USB-C</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smartphones"
+                    data-price="0.85" data-moq="1000">
+                    <div class="product-badge">📱 Smartphone</div>
+                    <h3>Tempered Glass Screen Protector</h3>
+                    <p class="brand">Brand: ShieldX</p>
+                    <div class="price-section">
+                        <span class="price">$0.85</span>
+                        <span class="original-price">$1.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🛡️ Hardness: 9H</p>
+                        <p>📱 Compatibility: Universal</p>
+                    </div>
+                    <p class="moq">MOQ: 1000 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smartphones"
+                    data-price="1.10" data-moq="500">
+                    <div class="product-badge">📱 Smartphone</div>
+                    <h3>Phone Case - Silicone</h3>
+                    <p class="brand">Brand: FlexiGuard</p>
+                    <div class="price-section">
+                        <span class="price">$1.10</span>
+                        <span class="original-price">$2.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🎨 Material: TPU Silicone</p>
+                        <p>📐 Fits: 6.1" Phones</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="computers"
+                    data-price="6.50" data-moq="200">
+                    <div class="product-badge">💻 Computer</div>
+                    <h3>USB Hub 3.0 - 7 Port</h3>
+                    <p class="brand">Brand: LinkPort</p>
+                    <div class="price-section">
+                        <span class="price">$6.50</span>
+                        <span class="original-price">$10.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔌 Ports: 7x USB 3.0</p>
+                        <p>⚡ Power: External Adapter</p>
+                    </div>
+                    <p class="moq">MOQ: 200 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="computers"
+                    data-price="1.45" data-moq="300">
+                    <div class="product-badge">💻 Computer</div>
+                    <h3>HDMI 2.1 Cable</h3>
+                    <p class="brand">Brand: UltraLink</p>
+                    <div class="price-section">
+                        <span class="price">$1.45</span>
+                        <span class="original-price">$2.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>📏 Length: 1.5M / 3M</p>
+                        <p>🎬 Supports: 4K@60Hz</p>
+                    </div>
+                    <p class="moq">MOQ: 300 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="computers"
+                    data-price="4.75" data-moq="150">
+                    <div class="product-badge">💻 Computer</div>
+                    <h3>Wireless Mouse</h3>
+                    <p class="brand">Brand: AeroClick</p>
+                    <div class="price-section">
+                        <span class="price">$4.75</span>
+                        <span class="original-price">$7.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🖱️ DPI: 1600 DPI</p>
+                        <p>🔋 Battery: AA/AAA</p>
+                    </div>
+                    <p class="moq">MOQ: 150 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="computers"
+                    data-price="8.99" data-moq="100">
+                    <div class="product-badge">💻 Computer</div>
+                    <h3>USB Keyboard - Mechanical</h3>
+                    <p class="brand">Brand: KeyForge</p>
+                    <div class="price-section">
+                        <span class="price">$8.99</span>
+                        <span class="original-price">$14.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>⌨️ Keys: Mechanical RGB</p>
+                        <p>🔌 Connection: USB Wired</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="accessories"
+                    data-price="2.30" data-moq="200">
+                    <div class="product-badge">🎧 Accessory</div>
+                    <h3>Phone Stand - Desk Mount</h3>
+                    <p class="brand">Brand: OmniStand</p>
+                    <div class="price-section">
+                        <span class="price">$2.30</span>
+                        <span class="original-price">$3.80</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔧 Material: Aluminum Alloy</p>
+                        <p>📱 Holds: 4-10" Devices</p>
+                    </div>
+                    <p class="moq">MOQ: 200 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="accessories"
+                    data-price="6.80" data-moq="100">
+                    <div class="product-badge">🎧 Accessory</div>
+                    <h3>Laptop Bag - Waterproof</h3>
+                    <p class="brand">Brand: PackShield</p>
+                    <div class="price-section">
+                        <span class="price">$6.80</span>
+                        <span class="original-price">$11.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>💼 Capacity: 17 inch Laptop</p>
+                        <p>💧 Material: Waterproof Nylon</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="accessories"
+                    data-price="1.20" data-moq="500">
+                    <div class="product-badge">🎧 Accessory</div>
+                    <h3>Screen Cleaning Kit</h3>
+                    <p class="brand">Brand: SparkleClean</p>
+                    <div class="price-section">
+                        <span class="price">$1.20</span>
+                        <span class="original-price">$2.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🧹 Includes: Cloth + Solution</p>
+                        <p>📺 Safe for: All Screens</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="accessories"
+                    data-price="0.60" data-moq="1000">
+                    <div class="product-badge">🎧 Accessory</div>
+                    <h3>USB Cable - Multi Pack</h3>
+                    <p class="brand">Brand: FlexiWire</p>
+                    <div class="price-section">
+                        <span class="price">$0.60</span>
+                        <span class="original-price">$1.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔌 Types: Micro USB/USB-C</p>
+                        <p>📏 Length: 1M per cable</p>
+                    </div>
+                    <p class="moq">MOQ: 1000 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smart-devices"
+                    data-price="4.50" data-moq="100">
+                    <div class="product-badge">🏠 Smart Device</div>
+                    <h3>Smart LED Bulb - WiFi</h3>
+                    <p class="brand">Brand: Lumos</p>
+                    <div class="price-section">
+                        <span class="price">$4.50</span>
+                        <span class="original-price">$7.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>💡 Color: RGB 16M Colors</p>
+                        <p>📱 Control: WiFi + Mobile App</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smart-devices"
+                    data-price="8.75" data-moq="50">
+                    <div class="product-badge">🏠 Smart Device</div>
+                    <h3>Smart Power Strip</h3>
+                    <p class="brand">Brand: PowerLink</p>
+                    <div class="price-section">
+                        <span class="price">$8.75</span>
+                        <span class="original-price">$13.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔌 Outlets: 4x + 4x USB</p>
+                        <p>📱 Features: WiFi Control + Timer</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smart-devices"
+                    data-price="3.25" data-moq="200">
+                    <div class="product-badge">🏠 Smart Device</div>
+                    <h3>Motion Sensor Light</h3>
+                    <p class="brand">Brand: SafeGlow</p>
+                    <div class="price-section">
+                        <span class="price">$3.25</span>
+                        <span class="original-price">$5.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>👁️ Detection Range: 5-8M</p>
+                        <p>🔋 Power: Battery + USB</p>
+                    </div>
+                    <p class="moq">MOQ: 200 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="smart-devices"
+                    data-price="9.99" data-moq="50">
+                    <div class="product-badge">🏠 Smart Device</div>
+                    <h3>Digital Thermometer - WiFi</h3>
+                    <p class="brand">Brand: TempGuard</p>
+                    <div class="price-section">
+                        <span class="price">$9.99</span>
+                        <span class="original-price">$15.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🌡️ Accuracy: ±0.5°C</p>
+                        <p>📱 App Control: Yes</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="audio"
+                    data-price="7.50" data-moq="100">
+                    <div class="product-badge">🔊 Audio</div>
+                    <h3>Bluetooth Speaker - Portable</h3>
+                    <p class="brand">Brand: BassBoom</p>
+                    <div class="price-section">
+                        <span class="price">$7.50</span>
+                        <span class="original-price">$12.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔊 Power: 10W</p>
+                        <p>🔋 Battery: 12 hours</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="audio"
+                    data-price="2.99" data-moq="500">
+                    <div class="product-badge">🔊 Audio</div>
+                    <h3>Wired Headphones - 3.5mm</h3>
+                    <p class="brand">Brand: CoreAudio</p>
+                    <div class="price-section">
+                        <span class="price">$2.99</span>
+                        <span class="original-price">$5.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🎧 Driver: 40mm</p>
+                        <p>🔌 Jack: 3.5mm Standard</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="audio"
+                    data-price="11.50" data-moq="50">
+                    <div class="product-badge">🔊 Audio</div>
+                    <h3>Microphone - USB Condenser</h3>
+                    <p class="brand">Brand: VocalStream</p>
+                    <div class="price-section">
+                        <span class="price">$11.50</span>
+                        <span class="original-price">$18.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🎤 Type: USB Condenser</p>
+                        <p>🎙️ Usage: Recording, Streaming</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="electronics" data-subcategory="audio"
+                    data-price="18.99" data-moq="30">
+                    <div class="product-badge">🔊 Audio</div>
+                    <h3>Sound Bar - TV Speaker</h3>
+                    <p class="brand">Brand: TheaterX</p>
+                    <div class="price-section">
+                        <span class="price">$18.99</span>
+                        <span class="original-price">$28.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔊 Output: 20W</p>
+                        <p>📺 Compatibility: All TVs</p>
+                    </div>
+                    <p class="moq">MOQ: 30 Units</p>
+                    <p class="supplier">📦 Alibaba Verified Supplier</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <!-- APPAREL (6 products) -->
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="menswear"
+                    data-price="24.50" data-moq="20">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Premium Men's Slim Fit Suit</h3>
+                    <p class="brand">Brand: TailorCraft</p>
+                    <div class="price-section">
+                        <span class="price">$24.50</span>
+                        <span class="original-price">$38.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🧵 Material: Wool Blend</p>
+                        <p>📐 Sizes: S / M / L / XL</p>
+                    </div>
+                    <p class="moq">MOQ: 20 Units</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="menswear"
+                    data-price="1.80" data-moq="200">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Organic Cotton T-Shirts Bulk</h3>
+                    <p class="brand">Brand: EcoWeave</p>
+                    <div class="price-section">
+                        <span class="price">$1.80</span>
+                        <span class="original-price">$3.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🌱 Material: 100% Organic Cotton</p>
+                        <p>🎨 Colors: 12 Varieties</p>
+                    </div>
+                    <p class="moq">MOQ: 200 Units</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="womenswear"
+                    data-price="12.40" data-moq="50">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Designer Leather Handbags</h3>
+                    <p class="brand">Brand: CoutureLux</p>
+                    <div class="price-section">
+                        <span class="price">$12.40</span>
+                        <span class="original-price">$22.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>👜 Leather: Genuine Bovine</p>
+                        <p>🔒 Closure: Zipper + Gold Lock</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="womenswear"
+                    data-price="3.80" data-moq="100">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Premium Silk Scarves</h3>
+                    <p class="brand">Brand: SilkRoad</p>
+                    <div class="price-section">
+                        <span class="price">$3.80</span>
+                        <span class="original-price">$6.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🐛 Material: Mulberry Silk</p>
+                        <p>📐 Size: 90x90cm Square</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="textiles"
+                    data-price="45.00" data-moq="10">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Heavyweight Denim Fabric Rolls</h3>
+                    <p class="brand">Brand: IndigoRoll</p>
+                    <div class="price-section">
+                        <span class="price">$45.00</span>
+                        <span class="original-price">$75.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>📏 Length: 100 Meters / Roll</p>
+                        <p>👖 Weight: 12oz Heavy Duty</p>
+                    </div>
+                    <p class="moq">MOQ: 10 Rolls</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="apparel" data-subcategory="footwear"
+                    data-price="14.50" data-moq="50">
+                    <div class="product-badge">👗 Apparel</div>
+                    <h3>Casual Sports Sneakers</h3>
+                    <p class="brand">Brand: ActiveStep</p>
+                    <div class="price-section">
+                        <span class="price">$14.50</span>
+                        <span class="original-price">$25.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>👟 Sole: Orthopedic Rubber</p>
+                        <p>💨 Upper: Breathable Mesh</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Surat Textiles Certified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <!-- HOME & KITCHEN (4 products) -->
+                <div class="electronics-card product-card" data-category="home-kitchen" data-subcategory="furniture"
+                    data-price="22.90" data-moq="20">
+                    <div class="product-badge">🏠 Home & Kitchen</div>
+                    <h3>Ergonomic Mesh Office Chairs</h3>
+                    <p class="brand">Brand: OrthoComfort</p>
+                    <div class="price-section">
+                        <span class="price">$22.90</span>
+                        <span class="original-price">$38.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>💺 Support: Dual Lumbar Adjust</p>
+                        <p>⚙️ Base: 360 Heavy Duty Nylon</p>
+                    </div>
+                    <p class="moq">MOQ: 20 Units</p>
+                    <p class="supplier">📦 Delhi Home Verified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="home-kitchen" data-subcategory="kitchenware"
+                    data-price="19.50" data-moq="50">
+                    <div class="product-badge">🏠 Home & Kitchen</div>
+                    <h3>Stainless Steel Cookware Set</h3>
+                    <p class="brand">Brand: ChefPro</p>
+                    <div class="price-section">
+                        <span class="price">$19.50</span>
+                        <span class="original-price">$32.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🍳 Pcs: 10 Piece Premium Kit</p>
+                        <p>🛡️ Induction Safe: Yes</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Sets</p>
+                    <p class="supplier">📦 Delhi Home Verified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="home-kitchen" data-subcategory="home-decor"
+                    data-price="3.15" data-moq="100">
+                    <div class="product-badge">🏠 Home & Kitchen</div>
+                    <h3>Nordic Ceramic Flower Vases</h3>
+                    <p class="brand">Brand: ScandiDecor</p>
+                    <div class="price-section">
+                        <span class="price">$3.15</span>
+                        <span class="original-price">$6.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🏺 Finish: Matte Ceramic</p>
+                        <p>🎨 Palette: Earthy Neutrals</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Delhi Home Verified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="home-kitchen" data-subcategory="smart-home"
+                    data-price="29.50" data-moq="30">
+                    <div class="product-badge">🏠 Home & Kitchen</div>
+                    <h3>Smart Air Purifier HEPA</h3>
+                    <p class="brand">Brand: AirPure</p>
+                    <div class="price-section">
+                        <span class="price">$29.50</span>
+                        <span class="original-price">$45.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🌀 Filter: True HEPA H13</p>
+                        <p>📱 Control: Alexa + Smart Life</p>
+                    </div>
+                    <p class="moq">MOQ: 30 Units</p>
+                    <p class="supplier">📦 Delhi Home Verified</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <!-- FOOD & BEVERAGES (4 products) -->
+                <div class="electronics-card product-card" data-category="food-beverages"
+                    data-subcategory="grains-spices" data-price="6.80" data-moq="50">
+                    <div class="product-badge">🍕 Food & Beverage</div>
+                    <h3>Ceylon Cinnamon Powder - 1kg</h3>
+                    <p class="brand">Brand: SpiceNest</p>
+                    <div class="price-section">
+                        <span class="price">$6.80</span>
+                        <span class="original-price">$10.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🍂 Quality: 100% Pure Ceylon</p>
+                        <p>📦 Pack: Air-Tight Kraft Bags</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Organic Spices Direct</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="food-beverages" data-subcategory="beverages"
+                    data-price="8.40" data-moq="100">
+                    <div class="product-badge">🍕 Food & Beverage</div>
+                    <h3>Premium Arabica Coffee Beans</h3>
+                    <p class="brand">Brand: RoastMaster</p>
+                    <div class="price-section">
+                        <span class="price">$8.40</span>
+                        <span class="original-price">$14.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>☕ Roast: Medium-Dark</p>
+                        <p>📍 Origin: Highlands Karnataka</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Organic Spices Direct</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="food-beverages" data-subcategory="snacks"
+                    data-price="0.45" data-moq="500">
+                    <div class="product-badge">🍕 Food & Beverage</div>
+                    <h3>Mixed Nuts & Fruit Bars</h3>
+                    <p class="brand">Brand: NutriBite</p>
+                    <div class="price-section">
+                        <span class="price">$0.45</span>
+                        <span class="original-price">$0.80</span>
+                    </div>
+                    <div class="specs">
+                        <p>🥜 Ingredients: Almonds, Honey</p>
+                        <p>⚡ Energy: 220 Kcal / Bar</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Organic Spices Direct</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="food-beverages" data-subcategory="beverages"
+                    data-price="15.20" data-moq="50">
+                    <div class="product-badge">🍕 Food & Beverage</div>
+                    <h3>Premium Matcha Green Tea</h3>
+                    <p class="brand">Brand: ZenWhisk</p>
+                    <div class="price-section">
+                        <span class="price">$15.20</span>
+                        <span class="original-price">$24.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🍵 Grade: Culinary / Ceremonial</p>
+                        <p>🍃 Harvest: Stoneground Uji</p>
+                    </div>
+                    <p class="moq">MOQ: 50 Units</p>
+                    <p class="supplier">📦 Organic Spices Direct</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <!-- BEAUTY & PERSONAL CARE (4 products) -->
+                <div class="electronics-card product-card" data-category="beauty-personal-care"
+                    data-subcategory="skincare" data-price="1.65" data-moq="200">
+                    <div class="product-badge">💄 Beauty & Care</div>
+                    <h3>Organic Rosewater Facial Mist</h3>
+                    <p class="brand">Brand: FloraGlow</p>
+                    <div class="price-section">
+                        <span class="price">$1.65</span>
+                        <span class="original-price">$3.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🌹 Distillation: Double Steam</p>
+                        <p>🌱 Paraben Free: Yes</p>
+                    </div>
+                    <p class="moq">MOQ: 200 Units</p>
+                    <p class="supplier">📦 Beauty Wholesale Corp</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="beauty-personal-care"
+                    data-subcategory="skincare" data-price="2.30" data-moq="100">
+                    <div class="product-badge">💄 Beauty & Care</div>
+                    <h3>Hyaluronic Acid Face Serum</h3>
+                    <p class="brand">Brand: HydroBoost</p>
+                    <div class="price-section">
+                        <span class="price">$2.30</span>
+                        <span class="original-price">$4.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🧴 Concentration: 2% Pure HA</p>
+                        <p>📦 Volume: 30ml Dropper</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Beauty Wholesale Corp</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="beauty-personal-care"
+                    data-subcategory="hygiene" data-price="0.22" data-moq="1000">
+                    <div class="product-badge">💄 Beauty & Care</div>
+                    <h3>Bamboo Charcoal Toothbrushes</h3>
+                    <p class="brand">Brand: EarthBrush</p>
+                    <div class="price-section">
+                        <span class="price">$0.22</span>
+                        <span class="original-price">$0.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🪥 Handle: Biodegradable Bamboo</p>
+                        <p>🦷 Bristles: Soft Charcoal</p>
+                    </div>
+                    <p class="moq">MOQ: 1000 Units</p>
+                    <p class="supplier">📦 Beauty Wholesale Corp</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="beauty-personal-care"
+                    data-subcategory="cosmetics" data-price="3.40" data-moq="300">
+                    <div class="product-badge">💄 Beauty & Care</div>
+                    <h3>Velvet Matte Lipsticks Pack</h3>
+                    <p class="brand">Brand: GlamHue</p>
+                    <div class="price-section">
+                        <span class="price">$3.40</span>
+                        <span class="original-price">$6.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>💄 Shades: 6 Classic Colors</p>
+                        <p>⏱️ Wear Time: 12h Smudgeproof</p>
+                    </div>
+                    <p class="moq">MOQ: 300 Units</p>
+                    <p class="supplier">📦 Beauty Wholesale Corp</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <!-- INDUSTRIAL SUPPLIES (4 products) -->
+                <div class="electronics-card product-card" data-category="industrial-supplies"
+                    data-subcategory="hand-tools" data-price="32.50" data-moq="20">
+                    <div class="product-badge">🛠️ Industrial</div>
+                    <h3>Rotary Hammer Drill - 800W</h3>
+                    <p class="brand">Brand: ToughBit</p>
+                    <div class="price-section">
+                        <span class="price">$32.50</span>
+                        <span class="original-price">$55.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>⚡ Power: 800W Wired</p>
+                        <p>🔨 Impact Rate: 4800 Bpm</p>
+                    </div>
+                    <p class="moq">MOQ: 20 Units</p>
+                    <p class="supplier">📦 Bangalore Industrial</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="industrial-supplies"
+                    data-subcategory="safety-gear" data-price="0.85" data-moq="500">
+                    <div class="product-badge">🛠️ Industrial</div>
+                    <h3>High-Visibility Safety Vests</h3>
+                    <p class="brand">Brand: SafeGuard</p>
+                    <div class="price-section">
+                        <span class="price">$0.85</span>
+                        <span class="original-price">$1.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>🦺 Visibility: Retroreflective Bands</p>
+                        <p>🔀 Mesh: Heavy Duty Polyester</p>
+                    </div>
+                    <p class="moq">MOQ: 500 Units</p>
+                    <p class="supplier">📦 Bangalore Industrial</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="industrial-supplies"
+                    data-subcategory="hand-tools" data-price="5.60" data-moq="100">
+                    <div class="product-badge">🛠️ Industrial</div>
+                    <h3>Precision Digital Caliper</h3>
+                    <p class="brand">Brand: MeasureTech</p>
+                    <div class="price-section">
+                        <span class="price">$5.60</span>
+                        <span class="original-price">$9.50</span>
+                    </div>
+                    <div class="specs">
+                        <p>📏 Range: 0-150mm / 6 inches</p>
+                        <p>🛡️ Accuracy: ±0.02mm</p>
+                    </div>
+                    <p class="moq">MOQ: 100 Units</p>
+                    <p class="supplier">📦 Bangalore Industrial</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+
+                <div class="electronics-card product-card" data-category="industrial-supplies"
+                    data-subcategory="fasteners" data-price="7.99" data-moq="150">
+                    <div class="product-badge">🛠️ Industrial</div>
+                    <h3>M8 Threaded Hex Bolts Pack</h3>
+                    <p class="brand">Brand: SteelLink</p>
+                    <div class="price-section">
+                        <span class="price">$7.99</span>
+                        <span class="original-price">$12.00</span>
+                    </div>
+                    <div class="specs">
+                        <p>🔩 Material: Grade 8.8 Carbon Steel</p>
+                        <p>📦 Count: 100 Bolts per Box</p>
+                    </div>
+                    <p class="moq">MOQ: 150 Units</p>
+                    <p class="supplier">📦 Bangalore Industrial</p>
+                    <button class="btn-inquire-product">Send Inquiry</button>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <section class="why-us">
+                <div class="container">
+                    <h2>Why Choose BulkMart?</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit">
+                            <div class="benefit-icon">✅</div>
+                            <h3>Verified Suppliers</h3>
+                            <p>All suppliers are verified for quality and reliability</p>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">💰</div>
+                            <h3>Best Prices</h3>
+                            <p>Compare prices from multiple suppliers instantly</p>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">🚚</div>
+                            <h3>Fast Shipping</h3>
+                            <p>Quick delivery across regions with tracking</p>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">🔒</div>
+                            <h3>Secure Transactions</h3>
+                            <p>Protected payments and buyer protection guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suppliers Section -->
+            <!-- Suppliers by Product Selling Rate -->
+            <section class="suppliers-performance" id="suppliers">
+                <div class="container">
+                    <h2>Suppliers by Product Performance</h2>
+                    <div class="sort-controls">
+                        <button class="sort-btn sort-btn-active" data-sort-by="sales">Sort by Sales</button>
+                        <button class="sort-btn" data-sort-by="rating">Sort by Rating</button>
+                        <button class="sort-btn" data-sort-by="products">Sort by Products Count</button>
+                    </div>
+                    <div class="suppliers-performance-grid" id="suppliersContainer">
+                        <div class="supplier-performance-card" data-sales="8500" data-rating="4.8" data-products="156"
+                            data-phone="+91 98920 11452">
+                            <div class="sales-badge">📈 8,500 Sales</div>
+                            <h3>Tech Solutions Ltd.</h3>
+                            <p class="since">Since 2015</p>
+                            <div class="performance-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Rating</span>
+                                    <span class="stat-value">⭐ 4.8/5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Products</span>
+                                    <span class="stat-value">156</span>
+                                </div>
+                            </div>
+                            <p class="description">Leading electronics and gadget wholesale supplier</p>
+                            <p class="location">📍 Mumbai, India</p>
+                            <p class="supplier-contact">
+                                <span>📞 Phone: </span>
+                                <span class="contact-value locked-contact">🔒 +91 98920 XXXXX <span
+                                        class="unlock-badge">Unlock</span></span>
+                            </p>
+                            <button class="btn-view">View Store</button>
+                        </div>
+
+                        <div class="supplier-performance-card" data-sales="7200" data-rating="4.6" data-products="142"
+                            data-phone="+91 95400 33812">
+                            <div class="sales-badge">📈 7,200 Sales</div>
+                            <h3>Fashion & Textiles Co.</h3>
+                            <p class="since">Since 2012</p>
+                            <div class="performance-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Rating</span>
+                                    <span class="stat-value">⭐ 4.6/5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Products</span>
+                                    <span class="stat-value">142</span>
+                                </div>
+                            </div>
+                            <p class="description">Premium clothing and fabric wholesale supplier</p>
+                            <p class="location">📍 Surat, India</p>
+                            <p class="supplier-contact">
+                                <span>📞 Phone: </span>
+                                <span class="contact-value locked-contact">🔒 +91 95400 XXXXX <span
+                                        class="unlock-badge">Unlock</span></span>
+                            </p>
+                            <button class="btn-view">View Store</button>
+                        </div>
+
+                        <div class="supplier-performance-card" data-sales="6800" data-rating="4.7" data-products="189"
+                            data-phone="+91 88200 44901">
+                            <div class="sales-badge">📈 6,800 Sales</div>
+                            <h3>Home Essentials Inc.</h3>
+                            <p class="since">Since 2018</p>
+                            <div class="performance-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Rating</span>
+                                    <span class="stat-value">⭐ 4.7/5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Products</span>
+                                    <span class="stat-value">189</span>
+                                </div>
+                            </div>
+                            <p class="description">Kitchen and home decor wholesale solutions</p>
+                            <p class="location">📍 Delhi, India</p>
+                            <p class="supplier-contact">
+                                <span>📞 Phone: </span>
+                                <span class="contact-value locked-contact">🔒 +91 88200 XXXXX <span
+                                        class="unlock-badge">Unlock</span></span>
+                            </p>
+                            <button class="btn-view">View Store</button>
+                        </div>
+
+                        <div class="supplier-performance-card" data-sales="5900" data-rating="4.5" data-products="124"
+                            data-phone="+91 99011 88471">
+                            <div class="sales-badge">📈 5,900 Sales</div>
+                            <h3>Industrial & Safety</h3>
+                            <p class="since">Since 2010</p>
+                            <div class="performance-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Rating</span>
+                                    <span class="stat-value">⭐ 4.5/5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Products</span>
+                                    <span class="stat-value">124</span>
+                                </div>
+                            </div>
+                            <p class="description">Industrial supplies and safety equipment wholesale</p>
+                            <p class="location">📍 Bangalore, India</p>
+                            <p class="supplier-contact">
+                                <span>📞 Phone: </span>
+                                <span class="contact-value locked-contact">🔒 +91 99011 XXXXX <span
+                                        class="unlock-badge">Unlock</span></span>
+                            </p>
+                            <button class="btn-view">View Store</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta">
+                <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 30px;">
+                    <div style="text-align: center;">
+                        <h2>Ready to Start Your Bulk Trading?</h2>
+                        <p>Join thousands of businesses buying and selling in bulk</p>
+                        <div class="cta-buttons" style="margin-top: 20px; justify-content: center;">
+                            <button class="btn-primary">Register as Buyer</button>
+                            <button class="btn-secondary">Register as Supplier</button>
+                        </div>
+                    </div>
+
+                    <!-- VIP Supplier Subscription pricing card -->
+                    <div class="cta-pricing-card">
+                        <h3>VIP Supplier Access</h3>
+                        <div class="pricing-amount">₹99<span>/month</span></div>
+                        <ul>
+                            <li>Unlock direct supplier contacts</li>
+                            <li>Verified phone & WhatsApp details</li>
+                            <li>Priority RFQ submissions</li>
+                            <li>24/7 Premium Trade Support</li>
+                        </ul>
+                        <button class="btn-pricing-subscribe" id="footerSubscribeBtn">Get VIP Access</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-section">
+                            <h4>About BulkMart</h4>
+                            <ul>
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Our Blog</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Press</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <h4>For Buyers</h4>
+                            <ul>
+                                <li><a href="#">How to Buy</a></li>
+                                <li><a href="#">Find Suppliers</a></li>
+                                <li><a href="#">Price Trends</a></li>
+                                <li><a href="#">Buyer Protection</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <h4>For Suppliers</h4>
+                            <ul>
+                                <li><a href="#">Sell on BulkMart</a></li>
+                                <li><a href="#">Supplier Tools</a></li>
+                                <li><a href="#">Business Plans</a></li>
+                                <li><a href="#">Training</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <h4>Contact & Support</h4>
+                            <ul>
+                                <li><a href="#">Customer Service</a></li>
+                                <li><a href="#">Feedback</a></li>
+                                <li><a href="#">Report Abuse</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 BulkMart. All rights reserved. | <a href="#">Privacy Policy</a> | <a
+                                href="#">Terms of Service</a></p>
+                        <p style="margin-top: 10px; font-size: 14px;">🇮🇳 Made in India</p>
+                    </div>
+                </div>
+            </footer>
+            <script>
+                // Supplier Performance Sorting System
+                const sortButtons = document.querySelectorAll('.sort-btn');
+                const suppliersContainer = document.getElementById('suppliersContainer');
+                const supplierCards = document.querySelectorAll('.supplier-performance-card');
+
+                sortButtons.forEach(button => {
+                    button.addEventListener('click', function () {
+                        const sortBy = this.getAttribute('data-sort-by');
+
+                        // Update active button
+                        sortButtons.forEach(btn => btn.classList.remove('sort-btn-active'));
+                        this.classList.add('sort-btn-active');
+
+                        // Sort and re-arrange suppliers
+                        const cardsArray = Array.from(suppliersContainer.querySelectorAll('.supplier-performance-card'));
+
+                        cardsArray.sort((a, b) => {
+                            if (sortBy === 'sales') {
+                                return parseInt(b.getAttribute('data-sales')) - parseInt(a.getAttribute('data-sales'));
+                            } else if (sortBy === 'rating') {
+                                return parseFloat(b.getAttribute('data-rating')) - parseFloat(a.getAttribute('data-rating'));
+                            } else if (sortBy === 'products') {
+                                return parseInt(b.getAttribute('data-products')) - parseInt(a.getAttribute('data-products'));
+                            }
+                        });
+
+                        // Clear container and re-append sorted cards
+                        suppliersContainer.innerHTML = '';
+                        cardsArray.forEach(card => {
+                            suppliersContainer.appendChild(card);
+                        });
+                    });
+                });
+
+                // B2B Marketplace Dynamic Catalog System
+                const productsContainer = document.getElementById('productsContainer');
+                const productCards = Array.from(productsContainer.querySelectorAll('.product-card'));
+
+                // Define subcategories for each primary category
+                const subcategoryMap = {
+                    electronics: [
+                        { id: 'smartphones', name: 'Smartphones' },
+                        { id: 'computers', name: 'Computers' },
+                        { id: 'accessories', name: 'Accessories' },
+                        { id: 'smart-devices', name: 'Smart Devices' },
+                        { id: 'audio', name: 'Audio' }
+                    ],
+                    apparel: [
+                        { id: 'menswear', name: 'Menswear' },
+                        { id: 'womenswear', name: 'Womenswear' },
+                        { id: 'textiles', name: 'Textiles & Fabrics' },
+                        { id: 'footwear', name: 'Footwear' }
+                    ],
+                    'home-kitchen': [
+                        { id: 'furniture', name: 'Furniture' },
+                        { id: 'kitchenware', name: 'Kitchenware' },
+                        { id: 'home-decor', name: 'Home Decor' },
+                        { id: 'smart-home', name: 'Smart Home' }
+                    ],
+                    'food-beverages': [
+                        { id: 'grains-spices', name: 'Grains & Spices' },
+                        { id: 'beverages', name: 'Beverages' },
+                        { id: 'snacks', name: 'Snacks' }
+                    ],
+                    'beauty-personal-care': [
+                        { id: 'skincare', name: 'Skincare' },
+                        { id: 'cosmetics', name: 'Cosmetics' },
+                        { id: 'haircare', name: 'Hair Care' },
+                        { id: 'hygiene', name: 'Hygiene' }
+                    ],
+                    'industrial-supplies': [
+                        { id: 'hand-tools', name: 'Hand Tools' },
+                        { id: 'safety-gear', name: 'Safety Gear' },
+                        { id: 'fasteners', name: 'Fasteners' }
+                    ]
+                };
+
+                // State variables
+                let activeCategory = 'all';
+                let activeSubcategory = 'all';
+                let searchQuery = '';
+                let currentSort = 'default';
+
+                // Element Selectors
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const subcategoryFiltersContainer = document.getElementById('subcategoryFilters');
+                const sortSelect = document.getElementById('sortSelect');
+                const resultsCountEl = document.getElementById('resultsCount');
+                const globalSearchInput = document.querySelector('.search-box input');
+                const globalSearchBtn = document.querySelector('.btn-search');
+
+                // Initial setup
+                calculateCategoryCounts();
+                renderSubcategories();
+                applyFiltersAndSort();
+
+                // 1. Scroll-to & Category Click Navigation from Home Section
+                document.querySelectorAll('[data-category-target]').forEach(card => {
+                    card.addEventListener('click', function () {
+                        const targetCat = this.getAttribute('data-category-target');
+
+                        // Set primary category active tab
+                        tabButtons.forEach(btn => {
+                            if (btn.getAttribute('data-category') === targetCat) {
+                                setActiveCategoryTab(btn);
+                            }
+                        });
+
+                        // Scroll smoothly to catalog
+                        const marketplaceSection = document.getElementById('marketplace');
+                        if (marketplaceSection) {
+                            marketplaceSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+
+                // 2. Primary Category Tabs handler
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function () {
+                        setActiveCategoryTab(this);
+                    });
+                });
+
+                function setActiveCategoryTab(buttonEl) {
+                    tabButtons.forEach(btn => btn.classList.remove('tab-btn-active'));
+                    buttonEl.classList.add('tab-btn-active');
+
+                    activeCategory = buttonEl.getAttribute('data-category');
+                    activeSubcategory = 'all'; // reset subcategory on top category change
+
+                    renderSubcategories();
+                    applyFiltersAndSort();
+                }
+
+                // 3. Render subcategories dynamically
+                function renderSubcategories() {
+                    subcategoryFiltersContainer.innerHTML = '';
+
+                    if (activeCategory === 'all' || !subcategoryMap[activeCategory]) {
+                        subcategoryFiltersContainer.style.display = 'none';
+                        return;
+                    }
+
+                    subcategoryFiltersContainer.style.display = 'flex';
+
+                    // Add 'All Subcategories' button
+                    const allBtn = document.createElement('button');
+                    allBtn.className = 'filter-btn filter-btn-active';
+                    allBtn.setAttribute('data-filter', 'all');
+                    allBtn.textContent = 'All ' + activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1).replace('-', ' ');
+                    allBtn.addEventListener('click', function () {
+                        setSubcategoryActive(this);
+                    });
+                    subcategoryFiltersContainer.appendChild(allBtn);
+
+                    // Add other subcategory buttons
+                    subcategoryMap[activeCategory].forEach(sub => {
+                        const btn = document.createElement('button');
+                        btn.className = 'filter-btn';
+                        btn.setAttribute('data-filter', sub.id);
+                        btn.textContent = sub.name;
+                        btn.addEventListener('click', function () {
+                            setSubcategoryActive(this);
+                        });
+                        subcategoryFiltersContainer.appendChild(btn);
+                    });
+                }
+
+                function setSubcategoryActive(buttonEl) {
+                    const subBtns = subcategoryFiltersContainer.querySelectorAll('.filter-btn');
+                    subBtns.forEach(btn => btn.classList.remove('filter-btn-active'));
+                    buttonEl.classList.add('filter-btn-active');
+
+                    activeSubcategory = buttonEl.getAttribute('data-filter');
+                    applyFiltersAndSort();
+                }
+
+                // 4. Calculate Category Total Counts (static on database load)
+                function calculateCategoryCounts() {
+                    const totals = { all: productCards.length };
+
+                    // Initial counts
+                    productCards.forEach(card => {
+                        const cat = card.getAttribute('data-category');
+                        totals[cat] = (totals[cat] || 0) + 1;
+                    });
+
+                    // Set text counters in DOM
+                    Object.keys(totals).forEach(key => {
+                        const el = document.getElementById('count-' + key);
+                        if (el) el.textContent = totals[key];
+                    });
+
+                    const countAllEl = document.getElementById('count-all');
+                    if (countAllEl) countAllEl.textContent = productCards.length;
+                }
+
+                // 5. Dynamic Filtering & Sorting Logic
+                function applyFiltersAndSort() {
+                    let visibleCount = 0;
+
+                    // Filter phase
+                    productCards.forEach(card => {
+                        const cardCat = card.getAttribute('data-category');
+                        const cardSub = card.getAttribute('data-subcategory');
+
+                        // Search search content
+                        const titleText = card.querySelector('h3').textContent.toLowerCase();
+                        const brandText = card.querySelector('.brand').textContent.toLowerCase();
+                        const specText = card.querySelector('.specs').textContent.toLowerCase();
+                        const query = searchQuery.toLowerCase().trim();
+
+                        const matchesCategory = (activeCategory === 'all' || cardCat === activeCategory);
+                        const matchesSubcategory = (activeSubcategory === 'all' || cardSub === activeSubcategory);
+                        const matchesSearch = (!query || titleText.includes(query) || brandText.includes(query) || specText.includes(query));
+
+                        if (matchesCategory && matchesSubcategory && matchesSearch) {
+                            card.classList.remove('hidden');
+                            card.classList.remove('fade-out');
+                            card.classList.add('fade-in');
+                            visibleCount++;
+                        } else {
+                            card.classList.add('fade-out');
+                            card.classList.remove('fade-in');
+                            // Hide DOM element after fade transition ends
+                            setTimeout(() => {
+                                if (card.classList.contains('fade-out')) {
+                                    card.classList.add('hidden');
+                                }
+                            }, 300);
+                        }
+                    });
+
+                    // Update Counter
+                    if (resultsCountEl) {
+                        resultsCountEl.textContent = `Showing ${visibleCount} of ${productCards.length} products`;
+                    }
+
+                    // Display Fallback "No Results Found"
+                    let noResultsPanel = productsContainer.querySelector('.no-results');
+                    if (visibleCount === 0) {
+                        if (!noResultsPanel) {
+                            noResultsPanel = document.createElement('div');
+                            noResultsPanel.className = 'no-results';
+                            noResultsPanel.innerHTML = `
+                        <div class="no-results-icon">🔍</div>
+                        <h3>No Products Found</h3>
+                        <p>We couldn't find any products matching your search or filters.</p>
+                        <button class="btn-reset-filters" id="btnResetFilters">Clear All Filters</button>
+                    `;
+                            productsContainer.appendChild(noResultsPanel);
+
+                            document.getElementById('btnResetFilters').addEventListener('click', resetAllFilters);
+                        } else {
+                            noResultsPanel.style.display = 'block';
+                        }
+                    } else {
+                        if (noResultsPanel) {
+                            noResultsPanel.style.display = 'none';
+                        }
+                    }
+
+                    // Sort phase
+                    sortVisibleProducts();
+                }
+
+                // 6. Sorting Visible Cards
+                sortSelect.addEventListener('change', function () {
+                    currentSort = this.value;
+                    sortVisibleProducts();
+                });
+
+                function sortVisibleProducts() {
+                    const visibleCards = productCards.filter(card => !card.classList.contains('hidden') && !card.classList.contains('fade-out'));
+
+                    if (currentSort === 'default') {
+                        // Re-append in original DOM order
+                        productCards.forEach(card => {
+                            productsContainer.appendChild(card);
+                        });
+                        return;
+                    }
+
+                    visibleCards.sort((a, b) => {
+                        if (currentSort === 'price-low') {
+                            return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+                        } else if (currentSort === 'price-high') {
+                            return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+                        } else if (currentSort === 'moq-low') {
+                            return parseInt(a.getAttribute('data-moq')) - parseInt(b.getAttribute('data-moq'));
+                        }
+                        return 0;
+                    });
+
+                    // Re-append sorted cards
+                    visibleCards.forEach(card => {
+                        productsContainer.appendChild(card);
+                    });
+                }
+
+                // 7. Clear/Reset Filters
+                function resetAllFilters() {
+                    activeCategory = 'all';
+                    activeSubcategory = 'all';
+                    searchQuery = '';
+                    currentSort = 'default';
+
+                    if (globalSearchInput) globalSearchInput.value = '';
+                    if (sortSelect) sortSelect.value = 'default';
+
+                    tabButtons.forEach(btn => btn.classList.remove('tab-btn-active'));
+                    const allBtn = Array.from(tabButtons).find(btn => btn.getAttribute('data-category') === 'all');
+                    if (allBtn) allBtn.classList.add('tab-btn-active');
+
+                    renderSubcategories();
+                    applyFiltersAndSort();
+                }
+
+                // 8. Search Input Wire-up
+                if (globalSearchInput) {
+                    globalSearchInput.addEventListener('input', function () {
+                        searchQuery = this.value;
+                        applyFiltersAndSort();
+                    });
+                }
+
+                if (globalSearchBtn) {
+                    globalSearchBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        if (globalSearchInput) {
+                            searchQuery = globalSearchInput.value;
+                            applyFiltersAndSort();
+                        }
+
+                        // Scroll to marketplace automatically
+                        const marketplaceSection = document.getElementById('marketplace');
+                        if (marketplaceSection) {
+                            marketplaceSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                }
+
+                // --- Google Pay UPI Subscription System Logic ---
+                const paymentModalOverlay = document.getElementById('paymentModalOverlay');
+                const paymentModalClose = document.getElementById('paymentModalClose');
+                const paymentModalBodyContent = document.getElementById('paymentModalBodyContent');
+                const paymentSuccessScreen = document.getElementById('paymentSuccessScreen');
+                const btnVerifyPayment = document.getElementById('btnVerifyPayment');
+                const btnSuccessClose = document.getElementById('btnSuccessClose');
+                const upiIdCopyBadge = document.getElementById('upiIdCopyBadge');
+                const copyToast = document.getElementById('copyToast');
+                const upiQrImg = document.getElementById('upiQrImg');
+                const qrLoadingSpinner = document.querySelector('.qr-loading-spinner');
+                const txnRefInput = document.getElementById('txnRef');
+                const footerSubscribeBtn = document.getElementById('footerSubscribeBtn');
+
+                // Check premium status on page load
+                let isPremium = localStorage.getItem('premium_active') === 'true';
+                if (isPremium) {
+                    unlockSupplierContacts();
+                }
+
+                // Attach modal triggers to locked contacts
+                document.addEventListener('click', function (e) {
+                    if (e.target.closest('.locked-contact')) {
+                        openSubscriptionModal();
+                    }
+                });
+
+                if (footerSubscribeBtn) {
+                    footerSubscribeBtn.addEventListener('click', openSubscriptionModal);
+                }
+
+                function openSubscriptionModal() {
+                    if (isPremium) {
+                        showToast('You are already a VIP subscriber!');
+                        return;
+                    }
+
+                    // Reset modal screens
+                    paymentModalBodyContent.style.display = 'flex';
+                    paymentSuccessScreen.style.display = 'none';
+                    if (txnRefInput) txnRefInput.value = '';
+
+                    paymentModalOverlay.classList.add('active');
+
+                    // Load QR Code dynamically via Google Pay UPI string
+                    const upiUri = 'upi://pay?pa=adityakamaliya2003-1@okaxis&pn=BulkMart%20VIP&am=99&cu=INR&tn=VIP%20Supplier%20Contacts';
+                    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(upiUri)}`;
+
+                    if (upiQrImg) {
+                        upiQrImg.style.display = 'none';
+                        if (qrLoadingSpinner) qrLoadingSpinner.style.display = 'block';
+                        upiQrImg.src = qrApiUrl;
+                        upiQrImg.onload = function () {
+                            upiQrImg.style.display = 'block';
+                            if (qrLoadingSpinner) qrLoadingSpinner.style.display = 'none';
+                        };
+                    }
+                }
+
+                function closeSubscriptionModal() {
+                    paymentModalOverlay.classList.remove('active');
+                }
+
+                if (paymentModalClose) {
+                    paymentModalClose.addEventListener('click', closeSubscriptionModal);
+                }
+
+                // Close on overlay background click
+                paymentModalOverlay.addEventListener('click', function (e) {
+                    if (e.target === paymentModalOverlay) {
+                        closeSubscriptionModal();
+                    }
+                });
+
+                // Copy UPI ID to Clipboard
+                if (upiIdCopyBadge) {
+                    upiIdCopyBadge.addEventListener('click', function () {
+                        const upiId = document.getElementById('upiIdText').textContent;
+                        navigator.clipboard.writeText(upiId).then(() => {
+                            showToast('UPI ID copied to clipboard!');
+                        }).catch(() => {
+                            // Fallback
+                            const input = document.createElement('input');
+                            input.value = upiId;
+                            document.body.appendChild(input);
+                            input.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(input);
+                            showToast('UPI ID copied to clipboard!');
+                        });
+                    });
+                }
+
+                // Show toast alert
+                function showToast(message) {
+                    if (copyToast) {
+                        copyToast.textContent = message;
+                        copyToast.classList.add('active');
+                        setTimeout(() => {
+                            copyToast.classList.remove('active');
+                        }, 2500);
+                    }
+                }
+
+                // Verify transaction UTR
+                const paymentVerificationForm = document.getElementById('paymentVerificationForm');
+                if (paymentVerificationForm) {
+                    paymentVerificationForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const utr = txnRefInput.value.trim();
+                        if (utr.length !== 12 || isNaN(utr)) {
+                            showToast('Please enter a valid 12-digit UTR number.');
+                            return;
+                        }
+
+                        // Play verification spinner
+                        if (btnVerifyPayment) {
+                            btnVerifyPayment.disabled = true;
+                            btnVerifyPayment.innerHTML = '<span class="qr-loading-spinner" style="position:static;display:inline-block;width:16px;height:16px;margin:0 5px 0 0;"></span> Verifying Payment...';
+                        }
+
+                        // Simulate 1.5s server-side payment verification
+                        setTimeout(() => {
+                            isPremium = true;
+                            localStorage.setItem('premium_active', 'true');
+
+                            // Unlock suppliers contacts in UI
+                            unlockSupplierContacts();
+
+                            // Transition screens in modal
+                            paymentModalBodyContent.style.display = 'none';
+                            paymentSuccessScreen.style.display = 'flex';
+
+                            if (btnVerifyPayment) {
+                                btnVerifyPayment.disabled = false;
+                                btnVerifyPayment.innerHTML = '⚡ Verify & Activate Access';
+                            }
+                        }, 1500);
+                    });
+                }
+
+                if (btnSuccessClose) {
+                    btnSuccessClose.addEventListener('click', closeSubscriptionModal);
+                }
+
+                // Unlocks supplier contacts across the entire website
+                function unlockSupplierContacts() {
+                    const cards = document.querySelectorAll('.supplier-performance-card');
+                    cards.forEach(card => {
+                        const realPhone = card.getAttribute('data-phone');
+                        const contactValueContainer = card.querySelector('.contact-value');
+                        if (contactValueContainer && realPhone) {
+                            contactValueContainer.classList.remove('locked-contact');
+                            contactValueContainer.innerHTML = `✅ ${realPhone}`;
+                            // Remove inline style transitions or pointers
+                            contactValueContainer.style.background = 'transparent';
+                            contactValueContainer.style.border = 'none';
+                            contactValueContainer.style.color = '#27ae60';
+                            contactValueContainer.style.cursor = 'default';
+                        }
+                    });
+
+                    // Hide the pricing card in the CTA section or mark it active
+                    const pricingBtn = document.getElementById('footerSubscribeBtn');
+                    if (pricingBtn) {
+                        pricingBtn.textContent = '🌟 VIP Access Active';
+                        pricingBtn.disabled = true;
+                        pricingBtn.style.background = '#27ae60';
+                        pricingBtn.style.boxShadow = 'none';
+                        pricingBtn.style.cursor = 'default';
+                    }
+                }
+
+                // 9. Universe Portal Logic & Custom Particles Starfield
+                function enterWorld() {
+                    const flash = document.getElementById('exitFlash');
+                    const intro = document.getElementById('intro');
+                    if (flash) {
+                        flash.classList.add('active');
+                        setTimeout(() => {
+                            if (intro) intro.style.display = 'none';
+                            flash.classList.remove('active');
+                        }, 600);
+                    } else {
+                        if (intro) intro.style.display = 'none';
+                    }
+                }
+                window.enterWorld = enterWorld;
+
+                // Custom particle canvas starfield animation for immersion
+                const starfieldCanvas = document.getElementById('starfield');
+                if (starfieldCanvas) {
+                    const ctx = starfieldCanvas.getContext('2d');
+                    let stars = [];
+
+                    function resizeCanvas() {
+                        starfieldCanvas.width = window.innerWidth;
+                        starfieldCanvas.height = window.innerHeight;
+                    }
+                    window.addEventListener('resize', resizeCanvas);
+                    resizeCanvas();
+
+                    // Populate stars
+                    for (let i = 0; i < 150; i++) {
+                        stars.push({
+                            x: Math.random() * starfieldCanvas.width,
+                            y: Math.random() * starfieldCanvas.height,
+                            size: Math.random() * 1.5 + 0.5,
+                            speed: Math.random() * 0.5 + 0.1
+                        });
+                    }
+
+                    function animateStars() {
+                        ctx.clearRect(0, 0, starfieldCanvas.width, starfieldCanvas.height);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+
+                        stars.forEach(star => {
+                            ctx.beginPath();
+                            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            star.y += star.speed;
+                            if (star.y > starfieldCanvas.height) {
+                                star.y = 0;
+                                star.x = Math.random() * starfieldCanvas.width;
+                            }
+                        });
+
+                        requestAnimationFrame(animateStars);
+                    }
+                    animateStars();
+                }
+            </script>
+
+            <!-- UPI Subscription Payment Modal -->
+            <div class="payment-modal-overlay" id="paymentModalOverlay">
+                <div class="payment-modal">
+                    <div class="payment-modal-header">
+                        <h3>VIP Supplier Contacts</h3>
+                        <p>Gain direct WhatsApp and Phone contacts for top suppliers</p>
+                        <button class="payment-modal-close" id="paymentModalClose">&times;</button>
+                    </div>
+
+                    <!-- Payment Step 1: Form & QR Code -->
+                    <div class="payment-modal-body" id="paymentModalBodyContent">
+                        <div class="plan-details">
+                            <div class="plan-info">
+                                <h4>Premium Supplier Access</h4>
+                                <p>Instant unlock of all manufacturer phone numbers</p>
+                            </div>
+                            <div class="plan-price">₹99/mo</div>
+                        </div>
+
+                        <div class="payment-instructions">
+                            <h5>Scan QR Code to Pay via Google Pay / UPI</h5>
+                            <div class="qr-code-container" id="qrCodeContainer">
+                                <div class="qr-loading-spinner"></div>
+                                <img id="upiQrImg" src="" alt="Google Pay UPI QR Code" style="display: none;">
+                            </div>
+                            <p style="font-size: 12px; color: var(--light-text); margin-bottom: 8px;">Scan using any UPI
+                                App (GPay, PhonePe, Paytm, BHIM)</p>
+
+                            <!-- Copyable UPI ID Badge -->
+                            <div class="upi-id-badge" id="upiIdCopyBadge" title="Click to copy UPI ID">
+                                <span id="upiIdText">adityakamaliya2003-1@okaxis</span>
+                                <span class="copy-icon">📋 Copy ID</span>
+                            </div>
+                        </div>
+
+                        <!-- UTR Verification Form -->
+                        <form class="payment-form" id="paymentVerificationForm" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="txnRef">Enter Transaction ID / UTR Number (12 Digits)</label>
+                                <input type="text" class="form-input" id="txnRef" placeholder="e.g. 614298105742"
+                                    required pattern="[0-9]{12}" maxlength="12">
+                            </div>
+                            <input type="submit" style="display: none;">
+                            <!-- Hidden submit to support Enter key form submission -->
+                            <button type="submit" class="btn-payment-submit" id="btnVerifyPayment">
+                                ⚡ Verify & Activate Access
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Payment Step 2: Success Celebration Screen -->
+                    <div class="payment-success-screen" id="paymentSuccessScreen">
+                        <div class="checkmark-circle">✓</div>
+                        <h4>Subscription Activated!</h4>
+                        <p>Thank you for subscribing! Your VIP Supplier Access is now active. All manufacturer phone
+                            numbers have been unlocked.</p>
+                        <button class="btn-payment-submit" id="btnSuccessClose"
+                            style="max-width: 200px; margin: 10px auto 0;">
+                            Start Browsing
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast Notification for Copying -->
+            <div class="toast-notification" id="copyToast">
+                Copied UPI ID to Clipboard!
+            </div>
+</body>
+
+</html>
